@@ -1,0 +1,15 @@
+# استخدم هذا الملف بدل render.yaml إذا كان المشروع داخل مجلد lab2/ في المستودع.
+# في Render: New Blueprint وارفع هذا الملف أو أعد تسميته render.yaml.
+
+services:
+  - type: web
+    name: attendance-system
+    runtime: python
+    rootDir: lab2
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 2 --timeout 120 run:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true

@@ -1,0 +1,6 @@
+# Railway: يُقرأ عندما يكون مجلد الخدمة هو جذر المشروع (أو Root Directory = . داخل هذا المجلد)
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+# التشغيل من Dockerfile CMD (لا تضع startCommand هنا لتفادي التعارض مع CMD)
